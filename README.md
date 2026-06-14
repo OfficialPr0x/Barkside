@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Barkside Pets — Website
 
-## Getting Started
+A modern marketing website for **Barkside Pets**, an independent natural &
+holistic pet supply store in Fernie, British Columbia.
 
-First, run the development server:
+Built with **Next.js 16** (App Router), **React 19**, **TypeScript** and
+**Tailwind CSS v4**. The visual identity leans into the brand's Rocky Mountain
+roots with custom SVG mountain scenery, a refined forest/amber/sky palette and
+the `Fraunces` × `Plus Jakarta Sans` type pairing.
+
+## Features
+
+- **Fully responsive**, accessible, and fast — every page is statically
+  prerendered.
+- **Home** — hero, value props, brand story, shop categories and store hours.
+- **About** — mission and team profiles (Maren Esch, Tristin Zimmer).
+- **Eat** — a food hub plus data-driven category pages for Dog Food, Dog
+  Treats, Cat Food, Cat Treats and Small Animals, with featured products and
+  full brand listings.
+- **Adventure Gear** — specialist brand partners with outbound links.
+- **Find Us** — embedded map, address, contact details and full hours.
+- **Contact** — validated contact form with a mailto fallback.
+- **SEO** — per-page metadata, Open Graph image, `sitemap.xml`, `robots.txt`
+  and `PetStore` JSON-LD structured data.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # start the dev server (Turbopack)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open the printed local URL (defaults to http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `npm run dev`   | Start the development server         |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build           |
+| `npm run lint`  | Run ESLint                           |
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+Almost all site content lives in two well-commented files so non-technical
+edits are easy:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/lib/site.ts` — business name, address, phone, email, hours and the
+  navigation menu.
+- `src/lib/catalog.ts` — food categories, brand lists, featured products,
+  adventure-gear partners and team members.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Update these and the relevant pages, navigation, sitemap and structured data
+all stay in sync automatically.
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├─ app/                  # routes (App Router)
+│  ├─ page.tsx           # Home
+│  ├─ about/             # About
+│  ├─ eat/               # Food hub + [category] dynamic pages
+│  ├─ adventure-gear/    # Gear partners
+│  ├─ find-us/           # Map & location
+│  ├─ contact/           # Contact form
+│  ├─ sitemap.ts / robots.ts / opengraph-image.tsx
+│  └─ layout.tsx         # Shared shell, fonts, metadata, JSON-LD
+├─ components/           # Header, footer, logo, scenery, UI bits
+└─ lib/                  # site config + product catalog
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+This is a standard Next.js app and deploys cleanly to Vercel (recommended) or
+any Node host. The contact form currently uses a `mailto:` fallback — to send
+messages server-side, wire the form up to an email service (e.g. Resend) via a
+Server Action or Route Handler.
