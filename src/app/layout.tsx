@@ -44,6 +44,21 @@ export const metadata: Metadata = {
     siteName: "Barkside Pets",
     locale: "en_CA",
     type: "website",
+    images: [
+      {
+        url: site.socialImageUrl,
+        width: 1200,
+        height: 630,
+        alt: "Happy Pets. Happy People. Barkside Pets in Fernie, BC",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Barkside Pets | Natural & Holistic Pet Supplies in Fernie, BC",
+    description:
+      "Natural and holistic nutrition and adventure gear for active mountain pets. Locally owned in Fernie, British Columbia.",
+    images: [site.socialImageUrl],
   },
   alternates: { canonical: siteUrl },
 };

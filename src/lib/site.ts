@@ -22,6 +22,8 @@ export const site = {
   mapsQuery: "Barkside+Pets,+791A+2nd+Ave,+Fernie,+BC+V0B+1M0",
   mapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12792.517610788695!2d-115.059462!3d49.505478000000004!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53656b8a02fff2f3%3A0xe888ccfb6f408ef6!2sBarkside%20Pets!5e1!3m2!1sen!2sus!4v1781461083631!5m2!1sen!2sus",
+  socialImageUrl:
+    "https://res.cloudinary.com/dkc1pmbma/image/upload/q_auto/f_auto/v1781461880/ChatGPT_Image_Jun_14_2026_12_30_48_PM_gukhal.png",
 } as const;
 
 export const hours = [
